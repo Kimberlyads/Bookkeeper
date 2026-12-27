@@ -202,49 +202,67 @@ A IA deve ser capaz de:
 - Responder inicialmente em texto.
 - Possibilitar respostas em áudio futuramente.
 
-### 3.7. Identificação e descoberta de livros
+### 3.7. Identificação, catálogo e descoberta de livros
 
-**19. `/isbn` — Consulta por ISBN**
+**19. `/isbn` — Consulta por ISBN e catálogo**
 
 - Consultar livros pelo ISBN.
-- Buscar informações bibliográficas.
-- Identificar título, autor, editora e edição quando disponíveis.
+- Buscar informações bibliográficas em fontes confiáveis.
+- Identificar título, autor, editora, edição e formato quando disponíveis.
 - Permitir confirmação dos dados antes do cadastro.
 - Diferenciar edições e formatos.
+- Tratar a identificação por ISBN e o enriquecimento bibliográfico como funcionalidades essenciais do lançamento.
 
-**20. `/ofertas` — Ofertas de livros**
+**20. `/ofertas` — Ofertas e promoções**
 
-- Consultar promoções disponíveis.
-- Priorizar fontes confiáveis e lojas relevantes para o usuário.
-- Apresentar preço, formato e link da oferta.
-- Informar quando os dados de preço foram consultados.
-- Evitar apresentar promoções expiradas como atuais.
+- Consultar ofertas somente quando o usuário solicitar; não executar buscas automáticas nem enviar alertas espontâneos.
+- Priorizar Amazon Brasil no lançamento e permitir outras fontes confiáveis quando disponíveis.
+- Apresentar título, autor, gênero quando conhecido, formato, preço atual, preço anterior quando verificável, link direto e data/hora da consulta.
+- Informar validade da promoção quando a fonte disponibilizar essa informação.
+- Não apresentar promoção expirada como atual.
+- Permitir pesquisa geral ou filtrada por gênero, autor e interesses do usuário.
 
-**21. `/gratuitos` — Livros gratuitos**
+**21. `/gratuitos` — Livros gratuitos do dia**
 
-- Encontrar livros disponibilizados gratuitamente.
-- Identificar a fonte e as condições de acesso.
-- Priorizar opções legais.
-- Diferenciar livros gratuitos de promoções temporárias.
+- Consultar livros gratuitos somente quando o usuário solicitar.
+- Oferecer uma lista geral dos livros gratuitos encontrados no dia da consulta.
+- Personalizar e ordenar os resultados usando os gêneros, autores e interesses identificáveis na biblioteca pessoal do usuário.
+- Permitir buscas por gênero específico, autor ou interesse, além da lista personalizada.
+- Priorizar Amazon Brasil no lançamento e fontes legais e confiáveis.
+- Diferenciar gratuidade efetiva de promoção temporária; indicar claramente quando a gratuidade for promocional.
+- Confirmar a disponibilidade no momento da consulta e registrar data/hora, fonte e link direto.
+- Apresentar título, autor, gênero quando conhecido, formato e preço/condição de acesso.
+- Nunca classificar como gratuito um livro cujo preço ou disponibilidade não tenha sido verificado.
+- Organizar os resultados por gênero e, quando útil, destacar a correspondência com os interesses da biblioteca.
 
 **22. `/precos` — Consulta de preços**
 
-- Consultar preços de um livro.
+- Consultar preços somente quando o usuário solicitar.
+- Consultar um livro específico ou pesquisar por gênero, autor e interesses.
 - Comparar formatos e lojas quando houver dados suficientes.
-- Apresentar valores e links.
-- Informar a data da consulta.
-- Não inventar preços ou disponibilidade.
+- Apresentar valores, fonte, formato, links diretos e data/hora da consulta.
+- Não inventar preços, descontos ou disponibilidade.
+
+**Listas de descoberta e compartilhamento — requisito essencial**
+
+- As listas de livros gratuitos e ofertas devem poder ser compartilhadas, inclusive com pessoas que não utilizam o Bookkeeper.
+- Disponibilizar compartilhamento pelo Telegram e pelo WhatsApp, respeitando os recursos e limites de cada plataforma.
+- A lista compartilhada deve ser legível e conter, para cada livro, título, autor, gênero quando conhecido, preço/condição, formato quando conhecido e link direto.
+- Incluir a data/hora da consulta e deixar claro que preço e disponibilidade podem mudar.
+- Permitir compartilhar a lista completa ou resultados filtrados por gênero.
+- Não exigir que o destinatário tenha conta no Bookkeeper para abrir os links dos livros.
 
 ## 4. Integrações previstas
 
 O produto poderá utilizar:
 
-- **Telegram:** interface inicial de interação.
+- **Telegram:** interface inicial de interação e canal de compartilhamento de listas.
+- **WhatsApp:** canal de compartilhamento de listas de livros, com possibilidade de evolução da interface conforme decisão futura.
 - **Amazon Kindle:** importação da biblioteca, sem solicitar credenciais.
 - **Serviços bibliográficos:** identificação e enriquecimento dos dados dos livros.
 - **Inteligência artificial:** conversa, interpretação de solicitações e recomendações.
-- **Serviços de áudio:** transcrição e, futuramente, geração de voz.
-- **Lojas e catálogos:** consulta de preços, ofertas e livros gratuitos.
+- **Serviços de áudio:** recurso futuro, fora dos requisitos essenciais do primeiro lançamento.
+- **Amazon Brasil, lojas e catálogos:** consulta sob demanda de preços, ofertas e livros gratuitos.
 - **Banco de dados:** armazenamento persistente e isolado por usuário.
 
 As integrações devem ser independentes sempre que possível, para permitir substituição de fornecedores sem reconstruir todo o produto.
@@ -294,28 +312,18 @@ As integrações devem ser independentes sempre que possível, para permitir sub
 - Perguntas e recomendações.
 - Proteção contra spoilers.
 
-### Fase 5 — Áudio
-- Recebimento de mensagens de voz.
-- Transcrição.
-- Ditado para o diário.
-- Respostas em texto.
-- Possibilidade de respostas em áudio.
+### Fase 5 — Catálogo, ISBN, preços, ofertas e livros gratuitos (essencial)
+- Consulta por ISBN e enriquecimento bibliográfico.
+- Consulta sob demanda de preços e promoções, priorizando Amazon Brasil.
+- Busca sob demanda de livros gratuitos do dia.
+- Personalização por gêneros, autores e interesses encontrados na biblioteca.
+- Busca por gênero ou autor específico.
+- Listas organizadas por gênero e compartilháveis pelo Telegram e WhatsApp.
+- Links diretos, fonte e data/hora da consulta.
+- Diferenciação verificável entre gratuidade e promoção temporária.
+- Não realizar buscas automáticas nem enviar alertas espontâneos.
 
-### Fase 6 — Livros físicos e ISBN
-- Consulta por ISBN.
-- Cadastro de livros físicos.
-- Identificação de edições.
-- Enriquecimento bibliográfico.
-- Confirmação dos dados antes de cadastrar.
-
-### Fase 7 — Ofertas e livros gratuitos
-- Consulta de preços.
-- Promoções.
-- Livros gratuitos.
-- Filtros por gênero e região.
-- Links confiáveis.
-
-### Fase 8 — Hospedagem contínua
+### Fase 6 — Hospedagem contínua
 - Hospedagem adequada para o bot e a API.
 - Inicialização automática.
 - Monitoramento e logs.
@@ -337,13 +345,16 @@ As integrações devem ser independentes sempre que possível, para permitir sub
 - Testes com usuários beta.
 
 ### Fase 11 — Possibilidades futuras
+- Interação por áudio, incluindo recebimento e transcrição de mensagens de voz e, futuramente, respostas em áudio.
+- **Adicionar livros físicos por fotografia da capa**, com reconhecimento de título, autor e edição.
 - Aplicativo móvel.
 - API pública ou privada.
 - Estante visual.
-- **Adicionar livros físicos por fotografia da capa**, com reconhecimento de título, autor e edição.
 - Identificação de ISBN por câmera.
 - Sincronização com outras plataformas.
 - Novas formas de interação e organização da biblioteca.
+
+Áudio e cadastro de livros físicos por fotografia da capa não são requisitos para o primeiro lançamento; ficam explicitamente adiados para uma fase futura.
 
 A identificação por fotografia deverá apresentar os dados reconhecidos para confirmação do usuário antes de cadastrar. A imagem pode não ser suficiente para distinguir edições diferentes, portanto a confirmação será importante.
 
