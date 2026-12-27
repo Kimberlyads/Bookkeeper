@@ -23,22 +23,19 @@ Este é o plano de desenvolvimento do Bookkeeper. Vamos avançar por etapas e va
 - [ ] Usar contexto das leituras e reflexões
 - [ ] Recomendações com cuidado com spoilers e confiabilidade
 
-## 5. Áudio
-- [ ] Receber mensagens de voz e transcrever
-- [ ] Ditado para o diário
-- [ ] Respostas em texto e, futuramente, áudio
+## 5. Catálogo, ISBN, preços, ofertas e livros gratuitos (essencial)
+- [ ] Consultar ISBN e enriquecer dados bibliográficos, com confirmação antes do cadastro
+- [ ] Consultar preços e promoções somente quando o usuário pedir
+- [ ] Buscar livros gratuitos do dia somente quando o usuário pedir, priorizando Amazon Brasil
+- [ ] Personalizar resultados com gêneros, autores e interesses identificados na biblioteca
+- [ ] Permitir pesquisa por gênero ou autor específico
+- [ ] Organizar listas por gênero e permitir compartilhar a lista completa ou filtrada
+- [ ] Compartilhar listas pelo Telegram e WhatsApp, em formato legível mesmo para quem não usa o Bookkeeper
+- [ ] Incluir título, autor, gênero quando conhecido, formato, preço/condição, fonte, link direto e data/hora da consulta
+- [ ] Diferenciar gratuidade real de promoção temporária e nunca afirmar gratuidade sem verificar
+- [ ] Não executar buscas automáticas nem enviar alertas espontâneos
 
-## 6. Livros físicos e ISBN
-- [ ] Cadastrar por ISBN/código de barras ou imagem
-- [ ] Buscar dados bibliográficos e pedir confirmação
-- [ ] Distinguir formatos e permitir cadastro manual
-
-## 7. Ofertas e livros gratuitos
-- [ ] Consultar preços, promoções e ofertas
-- [ ] Filtros por gênero e região (prioridade: Amazon Brasil)
-- [ ] Evitar duplicatas e incluir links confiáveis
-
-## 8. Hospedagem contínua (sempre ligado)
+## 6. Hospedagem contínua (sempre ligado)
 - [ ] Escolher uma hospedagem em nuvem adequada
 - [ ] Configurar o bot para iniciar automaticamente e funcionar sem o computador ligado
 - [ ] Configurar reinicialização em caso de falha e monitoramento por logs
@@ -55,8 +52,12 @@ Este é o plano de desenvolvimento do Bookkeeper. Vamos avançar por etapas e va
 - [ ] Testar com usuários beta
 
 ## 11. Possibilidades futuras
+- [ ] Interação por áudio: receber e transcrever mensagens de voz, ditado para o diário e, futuramente, respostas em áudio
+- [ ] Cadastro de livros físicos por fotografia da capa, com reconhecimento e confirmação dos dados
 - [ ] Aplicativo móvel e API
 - [ ] Estante visual e leitura de ISBN pela câmera
 - [ ] Sincronização entre plataformas
+
+**Fora do primeiro lançamento:** áudio e cadastro por fotografia da capa.
 
 **Princípio:** não lançar uma versão incompleta. Cada etapa será testada antes de avançar.
